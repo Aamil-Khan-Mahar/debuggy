@@ -1,0 +1,6 @@
+# Environment
+.env.secrets
+
+# Python cache
+__pycache__/
+*.pyc
