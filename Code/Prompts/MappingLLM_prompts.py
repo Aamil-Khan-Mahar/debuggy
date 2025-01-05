@@ -1,4 +1,4 @@
-class MappingLLM_Prompts:
+class MappingLLM_prompts:
     """
     This class contains all the prompts for the MappingLLM Class in the DeBuggy System.
     - Scalable and Modular.

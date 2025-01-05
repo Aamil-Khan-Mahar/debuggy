@@ -4,7 +4,7 @@ import dotenv
 from openai import OpenAI
 from json import loads, dumps
 from Code.Env import get_logger
-from Code.Prompts import MappingLLM_Prompts
+from Code.Prompts import MappingLLM_prompts
 
 # Logger
 logging = get_logger(__name__)
@@ -20,7 +20,7 @@ class MappingLLM():
     """The Model to use for the MappingLLM
     - Default: `OpenAI GPT-4o`"""
     
-    prompter: MappingLLM_Prompts = MappingLLM_Prompts()
+    prompter: MappingLLM_prompts = MappingLLM_prompts()
     """Prompter for the MappingLLM Model"""
     
     prompt: str = None

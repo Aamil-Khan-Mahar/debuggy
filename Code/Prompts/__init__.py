@@ -1,4 +1,4 @@
-from .MappingLLM_prompts import MappingLLM_Prompts
+from .MappingLLM_prompts import MappingLLM_prompts
 
 __all__ = ['MappingLLM_prompts']
     
