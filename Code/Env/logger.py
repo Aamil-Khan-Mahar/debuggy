@@ -1,6 +1,8 @@
 import logging
 from colorama import Fore, Style
 import inspect
+from datetime import datetime
+import os
 
 # Define custom log level colors
 LEVEL_COLORS = {
@@ -30,30 +32,43 @@ class ColorFormatter(logging.Formatter):
 
         # Fixed-width formatting with filename
         log_format = (
-            # f"%(asctime)-20s | %(name)-15s | %(levelname)-10s | Line %(lineno)-4d | %(message)s"
-            f"%(levelname)-10s | %(asctime)-20s | %(message)s "
+            f"%(levelname)-10s | %(asctime)-20s | %(message)s"
         )
         formatter = logging.Formatter(log_format)
         return formatter.format(record)
 
-def get_logger(name: str) -> logging.Logger:
+def get_logger(name: str, log_dir: str = "logs") -> logging.Logger:
     """
     Creates and returns a logger with the custom color formatter.
 
     Args:
         name (str): The name of the logger (usually `__name__`).
+        log_dir (str): Directory to store log files. Default is 'logs'.
 
     Returns:
         logging.Logger: Configured logger instance.
     """
     logger = logging.getLogger(name)
     if not logger.hasHandlers():
+        # Ensure log directory exists
+        os.makedirs(log_dir, exist_ok=True)
+
+        # Create a unique log file name based on the current datetime
+        log_file = os.path.join(log_dir, f"log_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
+
+        # File handler (log to a file)
+        file_handler = logging.FileHandler(log_file)
+        file_handler.setFormatter(logging.Formatter(
+            "%(levelname)-10s | %(asctime)-20s | %(message)s"
+        ))
+
         # Stream handler (console output)
         console_handler = logging.StreamHandler()
         console_handler.setFormatter(ColorFormatter())
 
-        # Set logger level and add handler
+        # Set logger level and add handlers
         logger.setLevel(logging.DEBUG)
+        logger.addHandler(file_handler)
         logger.addHandler(console_handler)
     
     return logger

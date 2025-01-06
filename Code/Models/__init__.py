@@ -1,3 +1,3 @@
-from .MappingLLM import MappingLLM
+from .MappingLLM import MappingLLM, dumps
 
 __all__ = ['MappingLLM']
