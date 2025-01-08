@@ -1,4 +1,4 @@
-from json import dumps
+from json import dumps, loads
 from Code.Models import MappingLLM
 from Code.Env import get_logger
 
@@ -29,6 +29,19 @@ def factorial(f):
 """
 
 logging.info(f'App: Mapping Code to JSON...')
-response = mapping.map(code)
+# response = mapping.map(code)
 logging.info(f'App: Mapping Completed')
 
+# Testing Finder LLM
+from Code.Models import FinderLLM
+
+Code_Mappings = None
+Bug_report = 'The picture is not being classified correctly.'
+with open('./Code/App/CodeMappings.json', 'r') as file:
+    Code_Mappings = loads(file.read())
+
+finder = FinderLLM()
+logging.info(f'App: Finding Code File...')
+response = finder.find(Bug_report, Code_Mappings)
+logging.info(f'App: Finding Completed')
+logging.info(f'App: Response: {response}')

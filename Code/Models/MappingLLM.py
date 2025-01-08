@@ -51,11 +51,11 @@ class MappingLLM():
         """
         Map the given code to a JSON Object.
         
-        Args:
-            Code (str): Code to map.
+        Args::
+        1. `Code` (str): Code to map.
         
-        Returns:
-            dict[str]: Mapped JSON Object.
+        Returns::
+        1. `Code Mapping` (dict[str]): JSON Object of the Code Mapping.
         """
         try:
             self.prompt = self.prompter.one_shot_prompt(Code)
@@ -73,7 +73,8 @@ class MappingLLM():
                 ]
             )
             logging.info('MappingLLM: Mapping Successful - JSON Object')
-            return loads(self.response.choices[0].message.content)
+            Code_Mapping = loads(self.response.choices[0].message.content)
+            return Code_Mapping
         except Exception as e:
             logging.error(f'MappingLLM: Mapping Error - {e}')
             return {'Error': f'Mapping Error - {e}'}

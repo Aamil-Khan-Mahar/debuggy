@@ -1,3 +1,4 @@
-from .MappingLLM import MappingLLM, dumps
+from .MappingLLM import MappingLLM
+from .FinderLLM import FinderLLM
 
-__all__ = ['MappingLLM']
+__all__ = ['MappingLLM', 'FinderLLM']

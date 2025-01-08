@@ -26,7 +26,7 @@ class MappingLLM_prompts:
     
     # Class Methods
     
-    def __init__(self):
+    def __init__(self) -> None:
         self.instructions = """
         Instructions:
         - Provide a complete description of this code file under <CODE>.
@@ -129,11 +129,13 @@ class MappingLLM_prompts:
                 }
             }
             """)
-        pass
     
     def one_shot_prompt(self, Code) -> str:
         """
         One Shot Example Prompt, output in `JSON format`.
+        
+        Args::
+        1. `Code`: str -> Code Snippet.
         """
         self.prompt = f"""
         {self.instructions}
