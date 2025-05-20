@@ -35,8 +35,9 @@ class MappingLLM():
         """
         Constructor for the MappingLLM Class.
         
-        Args:
-            choice (str, optional): Choice of the Model to use for the MappingLLM. Defaults to 'GPT-4o'.
+        Parameters:
+            -----------
+            `choice` (str, optional): Choice of the Model to use for the MappingLLM. Defaults to 'GPT-4o'.
         """
         try:
             if choice == 'GPT-4o':
@@ -51,11 +52,13 @@ class MappingLLM():
         """
         Map the given code to a JSON Object.
         
-        Args::
-        1. `Code` (str): Code to map.
+        Parameters:
+            -----------
+            `Code` (str): Code to map.
         
-        Returns::
-        1. `Code Mapping` (dict[str]): JSON Object of the Code Mapping.
+        Returns:
+            -----------
+            `Code_Mapping` (dict[str]): JSON Object of the Code Mapping.
         """
         try:
             self.prompt = self.prompter.one_shot_prompt(Code)

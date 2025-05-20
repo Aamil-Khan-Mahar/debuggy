@@ -5,8 +5,8 @@ class MappingLLM_prompts:
     - Easy to maintain.
     - Easy to add new prompts.
     - Edits and returns the prompts correctly.
-    
-    Current Prompts::
+    ----------
+    **Current Prompts:**
     1. `ONE_SHOT_PROMPT`: One Shot Example Prompt, output in `JSON format`.
     """
     
@@ -134,8 +134,13 @@ class MappingLLM_prompts:
         """
         One Shot Example Prompt, output in `JSON format`.
         
-        Args::
-        1. `Code`: str -> Code Snippet.
+        Parameters:
+            -----------
+            `Code` (str): Code to be described.
+            
+        Returns:
+            -----------
+            `prompt` (str): One Shot Example Prompt for the MappingLLM Model.
         """
         self.prompt = f"""
         {self.instructions}

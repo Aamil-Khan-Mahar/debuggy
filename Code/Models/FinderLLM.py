@@ -35,8 +35,9 @@ class FinderLLM():
         """
         Constructor for the FinderLLM Class.
         
-        Args:
-            choice (str, optional): Choice of the Model to use for the FinderLLM. Defaults to 'GPT-4o'.
+        Parameters:
+            -----------
+            `choice` (str, optional): Choice of the Model to use for the FinderLLM. Defaults to 'GPT-4o'.
         """
         try:
             if choice == 'GPT-4o':
@@ -51,12 +52,14 @@ class FinderLLM():
         """
         Find the best matching code file for the given bug report.
         
-        Args::
-        1. `Bug_report` (str): Bug Report to match.
-        2. `Code_Mappings` (dict[str]): Code Mappings to match.
+        Parameters:
+            -----------
+            `Bug_report` (str): Bug Report to match.
+            `Code_Mappings` (dict[str]): Code Mappings to match.
             
         Returns:
-        1. `Code Filename` (dict[str]): JSON Object of the Code Filename.
+            -----------
+            `Code Filename` (dict[str]): JSON Object of the Code Filename.
         """
         try:
             self.prompt = self.prompter.one_shot_prompt(Bug_report, Code_Mappings)

@@ -5,8 +5,8 @@ class FinderLLM_prompts:
     - Easy to maintain.
     - Easy to add new prompts.
     - Edits and returns the prompts correctly.
-    
-    Current Prompts::
+    ----------
+    **Current Prompts:**
     1. `ONE_SHOT_PROMPT`: One Shot Example Prompt, output in `JSON format`.
     """
     
@@ -117,9 +117,14 @@ class FinderLLM_prompts:
         """
         Generate the One Shot Prompt for the FinderLLM model.
         
-        Args::
-        1. `Bug_report`: str - The bug report provided by the user.
-        2. `Code_Mappings`: dict[str] - The JSON object that contains the code file descriptions.
+        Parameters:
+            -----------
+            `Bug_report`: str - The bug report provided by the user.
+            `Code_Mappings`: dict[str] - The JSON object that contains the code file descriptions.
+            
+        Returns:
+            -----------
+            `Prompt`: str - The generated prompt for the FinderLLM model.
         """
         
         self.prompt = f"""
