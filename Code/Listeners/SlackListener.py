@@ -5,15 +5,14 @@ import os
 import pathlib
 from flask import Flask
 from slackeventsapi import SlackEventAdapter
-from slack import WebClient
+from slack_sdk import WebClient
 from json import dumps, loads
 import time
-from Code.Env import get_logger
+from ..Env import get_logger
 import threading
-import logging
 
 # Initialize custom logger
-logging = get_logger(__name__)
+logger = get_logger(__name__)
 
 
 class SlackListener:
@@ -64,7 +63,7 @@ class SlackListener:
             self.signing_secret = dotenv.get_key(
                 env_path, "SLACK_SIGNING_SECRET")
             if not self.slack_token or not self.signing_secret:
-                logging.error(
+                logger.error(
                     "SlackListener: Slack credentials (SLACK_TOKEN or SLACK_SIGNING_SECRET) are missing.")
                 raise ValueError(
                     "Slack credentials (SLACK_TOKEN or SLACK_SIGNING_SECRET) are missing.")
@@ -74,11 +73,11 @@ class SlackListener:
             self.client = WebClient(token=self.slack_token)
             self.bot_id = self.client.api_call("auth.test")['user_id']
             self.reportID = 1
-            logging.info("SlackListener: Initialized SlackListener.")
+            logger.info("SlackListener: Initialized SlackListener.")
             # Event listener for Slack messages
             self.slack_event_adapter.on("message")(self.handle_message)
         except Exception as e:
-            logging.error(f"SlackListener: Initialization Error - {e}")
+            logger.error(f"SlackListener: Initialization Error - {e}")
 
     def handle_message(self, payload) -> None:
         """
@@ -104,12 +103,12 @@ class SlackListener:
                 self.reports.append(report)
                 self.new_reports.append(report)
                 self.reportID += 1
-                logging.info(
+                logger.info(
                     f"SlackListener: New report received => {report['reportID']} - "
                     f"{report['user_id']} - {report['text']}"
                 )
         except Exception as e:
-            logging.error(f"SlackListener: Error while handling message - {e}")
+            logger.error(f"SlackListener: Error while handling message - {e}")
 
     def send_reports_to_receiver(self) -> None:
         """
@@ -127,9 +126,9 @@ class SlackListener:
                 self.sock.sendall(new_reports_json_str.encode())
                 self.sock.close()
                 self.new_reports = []
-                logging.info("SlackListener: New reports sent to main thread.")
+                logger.info("SlackListener: New reports sent to main thread.")
         except Exception as e:
-            logging.error(f"SlackListener: Error while sending reports - {e}")
+            logger.error(f"SlackListener: Error while sending reports - {e}")
 
     def start(self, debug=False) -> None:
         """
@@ -139,19 +138,19 @@ class SlackListener:
             debug (bool, optional): Enable debug mode for the Flask application. Defaults to `False`.
         """
         try:
-            logging.info("SlackListener: Starting SlackListener.")
+            logger.info("SlackListener: Starting SlackListener.")
             flask_thread = threading.Thread(
                 target=self.app.run, kwargs={
                     "debug": debug, "port": 8005})
             flask_thread.start()
             while True:
                 if len(self.new_reports) > 0:
-                    logging.info(
+                    logger.info(
                         f"SlackListener: Sending {len(self.new_reports)} new reports to main thread.")
                     self.send_reports_to_receiver()
                 time.sleep(15)
         except Exception as e:
-            logging.error(f"SlackListener: Connection Error - {e}")
+            logger.error(f"SlackListener: Connection Error - {e}")
 
 
 if __name__ == '__main__':

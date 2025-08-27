@@ -28,7 +28,7 @@ class SlackServer(threading.Thread):
         Start the SlackListener in a separate thread.
         """
         self.slack_thread = subprocess.Popen(
-            ["python", os.path.join(pathlib.Path(__file__).parent.parent, 'Listeners', 'SlackListener.py')],
+            ["python","-m", "Code.Listeners.SlackListener"],
             stdout=subprocess.DEVNULL
         )
         logger.info("SlackListener started in a separate thread.")

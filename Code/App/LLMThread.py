@@ -3,6 +3,8 @@ import threading
 import json
 from queue import Queue
 import os
+import pathlib
+import time
 
 # Models
 from Code.Models import FinderLLM, DebuggerLLM, TesterLLM
@@ -30,6 +32,7 @@ class LLMThread(threading.Thread):
         super().__init__()
         self.bug_reports_server = bug_reports_server
         self.code_mapping_manager = code_mapping_manager
+        self.code_mapping_manager.load_mappings()
         self.finder_llm = FinderLLM()
         self.debugger_llm = DebuggerLLM()
         self.tester_llm = TesterLLM()
@@ -123,17 +126,30 @@ class LLMThread(threading.Thread):
             logger.error(f"Could not test debugged code for bug report.")
             return None, None
         logger.info(f"Tested debugged code for bug report")
-        
-        # Tester Function
-        pass
+        return evaluation, new_code_mappings
     
-    def resolved():
-        # Resolved
-        pass
+    def fetch_resolved_reports(self):
+        """
+        Load existing resolved reports from the JSON file.
+        """
+        try:
+            with open(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'resolved_reports.json'), 'w') as json_file:
+                self.resolved_reports = json.load(json_file)
+            logger.info("Resolved Reports Fetched.")
+        except Exception as e:
+            self.resolved_reports = {}
+            logger.info("No existing resolved reports found. Starting fresh.")
     
-    def unresolved():
-        # Unresolved
-        pass
+    def save_resolved_reports(self):
+        """
+        Save the resolved reports to a JSON file.
+        """
+        try:
+            with open(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'resolved_reports.json'), 'w') as json_file:
+                json.dump(self.resolved_reports, json_file, indent=4)
+            logger.info("Resolved Reports Saved.")
+        except Exception as e:
+            logger.error(f"Error saving resolved reports: {e}")
             
     def run(self):
         """
@@ -143,9 +159,12 @@ class LLMThread(threading.Thread):
         It uses the FinderLLM to find the relevant code, the DebuggerLLM to debug the code,
         and the TesterLLM to test the code.
         """
+        self.fetch_resolved_reports()
+        updated = True
         while True:
             unresolved_reports = self.get_unresolved_reports()
             for report in unresolved_reports:
+                start_timestamp = time.time()
                 report_id = report['reportID']
                 bug_report = report['text']
                 code_mappings = self.code_mapping_manager.current_code_mappings
@@ -157,20 +176,58 @@ class LLMThread(threading.Thread):
                     
                     tries = 1
                     resolved = False
+                    efforts = {}
                     while not resolved and tries < 3:
+                        # Debugger LLM to debug the code file
                         debugged_code = self.debug(report_id, code_file, bug_report)
                         if debugged_code is None:
                             tries += 1
                             continue
                         debugged_code = debugged_code['Corrected_code_file']
-                        
-                        # Tester LLM to test the debugged code
-                        Evaluation, new_code_mappings = self.test(bug_report, code_mappings, debugged_code)
-                        
-                        
-                        
+                        efforts[f'Try-{tries}'] = debugged_code
+                        # Tester LLM to test the debugged code file
+                        evaluation, new_code_mappings = self.test(bug_report, code_mappings, debugged_code)
+                        if evaluation is None:
+                            tries += 1
+                            continue
 
-                finally:
-                    print('Complete')
+                        resolved = 'true' in evaluation['Evaluation'].lower()
+                        if resolved:
+                            updated = True
+                            resolved_report = {
+                                'status': 'resolved',
+                                'evaluation': evaluation,
+                                'reportID': report_id,
+                                'end_timestamp': time.time(),
+                                'start_timestamp': start_timestamp,
+                                'tries': tries,
+                                'previous_code_mapping': code_mappings,
+                                'new_code_mapping': new_code_mappings,
+                                'debugged_code': debugged_code,
+                                'report': report,
+                                'efforts': efforts
+                            }
+                            with self.bug_reports_server.lock:
+                                self.resolved_reports[report_id] = resolved_report
+                            logger.info(f"Resolved bug report {report_id} in {tries} tries.")
+                            self.code_mapping_manager.replace_mapping(new_code_mappings, code_file)
+                            # updating code file
+                            if code_file[-2:] != '.py':
+                                code_file += '.py'
+                            with open(os.path.join(self.code_mapping_manager.codebase_path, code_file), 'w') as codefile:
+                                codefile.write(debugged_code)
+
+                        else:
+                            tries += 1
+                    
+                    if not resolved:
+                        logger.info(f"Could not resolve bug report {report_id} in {tries-1} tries.")
+
+                except Exception as e:
+                    logger.error(f"Error processing bug report {report_id}: {e}")                        
+            if updated:
+                self.save_resolved_reports()
+            updated = False
+            time.sleep(10) # Sleep for 5 seconds before checking for new reports again
                     
             

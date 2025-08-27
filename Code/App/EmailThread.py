@@ -28,7 +28,7 @@ class EmailServer(threading.Thread):
         Start the EmailListener in a separate thread.
         """
         self.email_thread = subprocess.Popen(
-            ["python", os.path.join(pathlib.Path(__file__).parent.parent, 'Listeners', 'EmailListener.py')],
+            ["python","-m", "Code.Listeners.EmailListener"],
             stdout=subprocess.DEVNULL
         )
         logger.info("EmailListener started in a separate thread.")
