@@ -1,6 +1,8 @@
 # Dependencies
 import threading
 import time
+import os
+import pathlib
 import subprocess
 from Code.Env import get_logger
 
@@ -26,7 +28,7 @@ class EmailServer(threading.Thread):
         Start the EmailListener in a separate thread.
         """
         self.email_thread = subprocess.Popen(
-            ["python", "Code/Listeners/EmailListener.py"],
+            ["python", os.path.join(pathlib.Path(__file__).parent.parent, 'Listeners', 'EmailListener.py')],
             stdout=subprocess.DEVNULL
         )
         logger.info("EmailListener started in a separate thread.")

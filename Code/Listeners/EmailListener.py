@@ -1,6 +1,8 @@
 import time
 import socket
 import dotenv
+import os
+import pathlib
 from imap_tools import MailBox, AND
 from json import dumps, loads
 from Code.Env import get_logger
@@ -48,7 +50,7 @@ class EmailListener:
 
     def __init__(
             self,
-            env_path: str = './Code/Env/.env.secrets',
+            env_path: str = os.path.join(pathlib.Path(__file__).parent.parent, 'Env', '.env.secrets'),
             folder: str = 'INBOX',
             mailbox_host="imap.gmail.com") -> None:
         """
@@ -139,10 +141,10 @@ class EmailListener:
             new_reports_json = {'reports': self.new_reports}
             new_reports_json_str = dumps(new_reports_json)
             self.new_reports = []
-            # self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            # self.sock.connect(('127.0.0.1', 4091)) # Dedicated port for receiving reports from EmailListener
-            # self.sock.sendall(new_reports_json_str.encode())
-            # self.sock.close()
+            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            self.sock.connect(('127.0.0.1', 4091)) # Dedicated port for receiving reports from EmailListener
+            self.sock.sendall(new_reports_json_str.encode())
+            self.sock.close()
             logging.info("EmailListener: New reports sent to main thread.")
         except Exception as e:
             logging.error(f"EmailListener: Error while sending reports - {e}")

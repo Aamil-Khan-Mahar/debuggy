@@ -1,5 +1,6 @@
 # Dependencies
 import os
+import pathlib
 import dotenv
 from openai import OpenAI
 from json import loads, dumps
@@ -41,7 +42,7 @@ class MappingLLM():
         """
         try:
             if choice == 'GPT-4o':
-                self.OPENAI_API_KEY = dotenv.get_key('./Code/Env/.env.secrets', 'OPENAI_API_KEY')
+                self.OPENAI_API_KEY = dotenv.get_key(os.path.join(pathlib.Path(__file__).parent.parent, 'Env', '.env.secrets'), 'OPENAI_API_KEY')
                 self.model = OpenAI(api_key = self.OPENAI_API_KEY)
                 logging.info('MappingLLM: Model Initialized Successfully - GPT-4o')
         except Exception as e:

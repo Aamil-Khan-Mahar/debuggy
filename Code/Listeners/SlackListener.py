@@ -1,6 +1,8 @@
 import os
 import socket
 import dotenv
+import os
+import pathlib
 from flask import Flask
 from slackeventsapi import SlackEventAdapter
 from slack import WebClient
@@ -50,7 +52,7 @@ class SlackListener:
 
     # Class Methods
 
-    def __init__(self, env_path: str = "./Code/Env/.env.secrets") -> None:
+    def __init__(self, env_path: str = os.path.join(pathlib.Path(__file__).parent.parent, 'Env', '.env.secrets')) -> None:
         """
         Constructor for the SlackListener class.
 
@@ -120,10 +122,10 @@ class SlackListener:
             if self.new_reports:
                 new_reports_json = {'reports': self.new_reports}
                 new_reports_json_str = dumps(new_reports_json)
-                # self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                # self.sock.connect(('127.0.0.1', 4090)) # Dedicated port for receiving reports from SlackListener
-                # self.sock.sendall(new_reports_json_str.encode())
-                # self.sock.close()
+                self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                self.sock.connect(('127.0.0.1', 4090)) # Dedicated port for receiving reports from SlackListener
+                self.sock.sendall(new_reports_json_str.encode())
+                self.sock.close()
                 self.new_reports = []
                 logging.info("SlackListener: New reports sent to main thread.")
         except Exception as e:
