@@ -4,6 +4,8 @@ import socket
 from queue import Queue
 from Code.Env import get_logger
 import json
+import os
+import pathlib
 
 # Logger
 logger = get_logger(__name__)
@@ -101,6 +103,11 @@ class BugReportsThread(threading.Thread):
                     report_id = report.get('reportID')
                     if report_id not in report_IDs:
                         queue.put(report)
+                        with open(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'BugReports.json'), 'r') as f:
+                            existing_reports = json.load(f)
+                        existing_reports[report_id] = report         
+                        with open(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'BugReports.json'), 'w') as f:
+                            json.dump(existing_reports, f, indent=4)
                         report_IDs.add(report_id)
                         logger.info(f"New report added: {report}")
                     else:
