@@ -6,5 +6,5 @@ __pycache__/
 *.pyc
 .DS_STORE
 .mypy_cache/
-.ruffle_cache/
+.ruff_cache/
 logs/
