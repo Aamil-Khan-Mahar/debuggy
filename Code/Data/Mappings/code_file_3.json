@@ -1,0 +1,213 @@
+{
+    "filename": "code_file_3.py",
+    "Description": "This file contains a class RelativeGrader for managing students' grades with functionality for adding, removing, updating, and analyzing grades.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "RelativeGrader": {
+            "Description": "Class for managing students' grades and performing various statistical and management functions.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Initializes the RelativeGrader with a list of students.",
+                    "Parameters": {
+                        "students": {
+                            "Type": "list",
+                            "Description": "List of students with grades."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "add_student": {
+                    "Description": "Adds a student to the list.",
+                    "Parameters": {
+                        "student": {
+                            "Type": "dict",
+                            "Description": "Student information to be added."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "remove_student": {
+                    "Description": "Removes a student from the list.",
+                    "Parameters": {
+                        "student": {
+                            "Type": "dict",
+                            "Description": "Student information to be removed."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "get_student": {
+                    "Description": "Retrieves a student's information by name.",
+                    "Parameters": {
+                        "name": {
+                            "Type": "str",
+                            "Description": "The name of the student to retrieve."
+                        }
+                    },
+                    "Return values": {
+                        "student": {
+                            "Type": "dict or None",
+                            "Description": "Dictionary of student information, or None if not found."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "update_grade": {
+                    "Description": "Updates the grade of a specified student.",
+                    "Parameters": {
+                        "name": {
+                            "Type": "str",
+                            "Description": "The name of the student whose grade is to be updated."
+                        },
+                        "grade": {
+                            "Type": "int or float",
+                            "Description": "The new grade to be assigned."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "average_grade": {
+                    "Description": "Calculates the average grade of all students.",
+                    "Parameters": {},
+                    "Return values": {
+                        "average": {
+                            "Type": "float",
+                            "Description": "Average grade of the students."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "highest_grade": {
+                    "Description": "Finds the student with the highest grade.",
+                    "Parameters": {},
+                    "Return values": {
+                        "student": {
+                            "Type": "dict",
+                            "Description": "Information of the student with the highest grade."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "lowest_grade": {
+                    "Description": "Finds the student with the lowest grade.",
+                    "Parameters": {},
+                    "Return values": {
+                        "student": {
+                            "Type": "dict",
+                            "Description": "Information of the student with the lowest grade."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "grade_distribution": {
+                    "Description": "Computes a distribution of grades among students.",
+                    "Parameters": {},
+                    "Return values": {
+                        "distribution": {
+                            "Type": "dict",
+                            "Description": "Dictionary with grades as keys and their frequencies as values."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "median_grade": {
+                    "Description": "Calculates the median grade of the students.",
+                    "Parameters": {},
+                    "Return values": {
+                        "median": {
+                            "Type": "float",
+                            "Description": "Median grade of the students."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "pass_fail": {
+                    "Description": "Determines which students have passed or failed based on a given passing grade.",
+                    "Parameters": {
+                        "passing_grade": {
+                            "Type": "int or float",
+                            "Description": "The grade required for passing."
+                        }
+                    },
+                    "Return values": {
+                        "passed_and_failed": {
+                            "Type": "tuple",
+                            "Description": "Tuple containing two lists of students who passed and failed."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "top_n_students": {
+                    "Description": "Returns the top n students based on grades.",
+                    "Parameters": {
+                        "n": {
+                            "Type": "int",
+                            "Description": "The number of top students to return."
+                        }
+                    },
+                    "Return values": {
+                        "top_students": {
+                            "Type": "list",
+                            "Description": "List of top n students."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "bottom_n_students": {
+                    "Description": "Returns the bottom n students based on grades.",
+                    "Parameters": {
+                        "n": {
+                            "Type": "int",
+                            "Description": "The number of bottom students to return."
+                        }
+                    },
+                    "Return values": {
+                        "bottom_students": {
+                            "Type": "list",
+                            "Description": "List of bottom n students."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "grade_variance": {
+                    "Description": "Calculates the variance of the grades.",
+                    "Parameters": {},
+                    "Return values": {
+                        "variance": {
+                            "Type": "float",
+                            "Description": "Variance of the students' grades."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "grade_standard_deviation": {
+                    "Description": "Calculates the standard deviation of the grades.",
+                    "Parameters": {},
+                    "Return values": {
+                        "standard_deviation": {
+                            "Type": "float",
+                            "Description": "Standard deviation of the students' grades."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "detect_collisions": {
+                    "Description": "Detects if there are any duplicate student names.",
+                    "Parameters": {},
+                    "Return values": {
+                        "collisions": {
+                            "Type": "list",
+                            "Description": "List of student names that have duplicates."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

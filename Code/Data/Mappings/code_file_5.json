@@ -1,0 +1,44 @@
+{
+    "filename": "code_file_3.py",
+    "Description": "This file contains two functions: bubble_sort and binary_search for sorting an array and searching for an element in an array, respectively.",
+    "Variables": {},
+    "Functions": {
+        "bubble_sort": {
+            "Description": "Function to sort an array using the bubble sort algorithm.",
+            "Parameters": {
+                "arr": {
+                    "Type": "list",
+                    "Description": "The array to be sorted."
+                }
+            },
+            "Return values": {
+                "arr": {
+                    "Type": "list",
+                    "Description": "Sorted array."
+                }
+            },
+            "Scope": "Public"
+        },
+        "binary_search": {
+            "Description": "Function to search for an element using the binary search algorithm.",
+            "Parameters": {
+                "arr": {
+                    "Type": "list",
+                    "Description": "The sorted array in which to search for the target."
+                },
+                "target": {
+                    "Type": "int",
+                    "Description": "The target element to search for in the array."
+                }
+            },
+            "Return values": {
+                "int": {
+                    "Type": "int",
+                    "Description": "Index of the target element if found, otherwise -1."
+                }
+            },
+            "Scope": "Public"
+        }
+    },
+    "Classes": {}
+}

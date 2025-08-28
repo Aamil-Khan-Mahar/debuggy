@@ -1,0 +1,172 @@
+{
+    "filename": "code_file_14.py",
+    "Description": "This file contains classes for implementing a B+ Tree and Student Database, including node management and searching capabilities, as well as basic student data handling.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "BPlusTreeNode": {
+            "Description": "Class representing a node in the B+ Tree, which may be a leaf or an internal node.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor for BPlusTreeNode, initializes node as a leaf or internal node.",
+                    "Parameters": {
+                        "leaf": {
+                            "Type": "bool",
+                            "Description": "Specifies whether the node is a leaf."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                }
+            }
+        },
+        "BPlusTree": {
+            "Description": "Class implementing a B+ Tree structure with methods for insertion and searching.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor for BPlusTree, initializes the root node and sets tree order.",
+                    "Parameters": {
+                        "t": {
+                            "Type": "int",
+                            "Description": "Order of the B+ Tree."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "insert": {
+                    "Description": "Inserts a key into the B+ Tree, handling splitting if necessary.",
+                    "Parameters": {
+                        "key": {
+                            "Type": "int",
+                            "Description": "The key to be inserted into the tree."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "insert_non_full": {
+                    "Description": "Inserts a key into a node that is not full or prepares by handling smaller than full capacity insertion.",
+                    "Parameters": {
+                        "node": {
+                            "Type": "BPlusTreeNode",
+                            "Description": "The node where the key is being inserted."
+                        },
+                        "key": {
+                            "Type": "int",
+                            "Description": "The key to insert into the node."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "split_child": {
+                    "Description": "Splits a child node of a parent when the child is full, ensuring B+ Tree properties are maintained.",
+                    "Parameters": {
+                        "parent": {
+                            "Type": "BPlusTreeNode",
+                            "Description": "The parent node in which a child is being split."
+                        },
+                        "i": {
+                            "Type": "int",
+                            "Description": "Index in the parent's children list where the split occurs."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "search": {
+                    "Description": "Searches the B+ Tree for a specified key.",
+                    "Parameters": {
+                        "key": {
+                            "Type": "int",
+                            "Description": "The key to search for in the tree."
+                        },
+                        "node": {
+                            "Type": "BPlusTreeNode, optional",
+                            "Description": "Node to start the search from, defaults to root."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "Tuple or None",
+                            "Description": "Tuple of (node, index) where key is found or None if not found."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        },
+        "Student": {
+            "Description": "Class representing a student with attributes for ID, name, age, and GPA.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor for Student, initializes student ID, name, age, and GPA.",
+                    "Parameters": {
+                        "student_id": {
+                            "Type": "int",
+                            "Description": "Unique identifier for the student."
+                        },
+                        "name": {
+                            "Type": "str",
+                            "Description": "Name of the student."
+                        },
+                        "age": {
+                            "Type": "int",
+                            "Description": "Age of the student."
+                        },
+                        "gpa": {
+                            "Type": "float",
+                            "Description": "GPA of the student."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                }
+            }
+        },
+        "StudentDatabase": {
+            "Description": "Class for managing a database of students using a B+ Tree for efficient indexing.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor for StudentDatabase, initializes a B+ Tree with given order t.",
+                    "Parameters": {
+                        "t": {
+                            "Type": "int",
+                            "Description": "Order of the B+ Tree within the database."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "add_student": {
+                    "Description": "Adds a student's ID to the B+ Tree index in the database.",
+                    "Parameters": {
+                        "student": {
+                            "Type": "Student",
+                            "Description": "Student object containing the ID to insert into the database."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "find_student": {
+                    "Description": "Finds a student by ID in the database using the B+ Tree search method.",
+                    "Parameters": {
+                        "student_id": {
+                            "Type": "int",
+                            "Description": "ID of the student to find."
+                        }
+                    },
+                    "Return values": {
+                        "student": {
+                            "Type": "int or None",
+                            "Description": "The student ID if found in the database, otherwise None."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

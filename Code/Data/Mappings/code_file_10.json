@@ -1,0 +1,35 @@
+{
+    "filename": "code_file_10.py",
+    "Description": "This file contains a class RockPaperScissors that allows playing a round of the game 'Rock, Paper, Scissors' against the computer.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "RockPaperScissors": {
+            "Description": "Class to simulate a Rock, Paper, Scissors game.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Initializes the RockPaperScissors class with available choices.",
+                    "Parameters": {},
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "play_round": {
+                    "Description": "Method to play a round of Rock, Paper, Scissors, comparing player's choice with computer's choice.",
+                    "Parameters": {
+                        "player_choice": {
+                            "Type": "str",
+                            "Description": "The choice of the player, which should be 'rock', 'paper', or 'scissors'."
+                        }
+                    },
+                    "Return values": {
+                        "str": {
+                            "Type": "str",
+                            "Description": "Outcome of the game round: 'Invalid choice' message, 'It's a tie!', 'You win!', or 'You lose!'."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

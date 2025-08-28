@@ -1,0 +1,76 @@
+{
+    "filename": "code_file_4.py",
+    "Description": "This file contains a class Library that manages a collection of books, with methods to add books, borrow books, return books, and list all available books.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "Library": {
+            "Description": "Class to manage a collection of books in a library.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor to initialize the library with an empty collection of books.",
+                    "Parameters": {},
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "add_book": {
+                    "Description": "Method to add a book to the library.",
+                    "Parameters": {
+                        "title": {
+                            "Type": "str",
+                            "Description": "Title of the book."
+                        },
+                        "author": {
+                            "Type": "str",
+                            "Description": "Author of the book."
+                        },
+                        "copies": {
+                            "Type": "int",
+                            "Description": "Number of copies of the book to add. Default is 1."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "borrow_book": {
+                    "Description": "Method to borrow a book from the library.",
+                    "Parameters": {
+                        "title": {
+                            "Type": "str",
+                            "Description": "Title of the book to borrow."
+                        }
+                    },
+                    "Return values": {
+                        "message": {
+                            "Type": "str",
+                            "Description": "Message indicating the result of the borrow operation."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "return_book": {
+                    "Description": "Method to return a borrowed book to the library.",
+                    "Parameters": {
+                        "title": {
+                            "Type": "str",
+                            "Description": "Title of the book to return."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "list_books": {
+                    "Description": "Method to list all books available in the library.",
+                    "Parameters": {},
+                    "Return values": {
+                        "book_list": {
+                            "Type": "str",
+                            "Description": "A string listing all the books and their availability."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

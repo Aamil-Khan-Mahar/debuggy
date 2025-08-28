@@ -33,6 +33,7 @@ class LLMThread(threading.Thread):
         self.bug_reports_server = bug_reports_server
         self.code_mapping_manager = code_mapping_manager
         self.code_mapping_manager.load_mappings()
+        self.code_mapping_manager.create_unmapped_mappings()
         self.finder_llm = FinderLLM()
         self.debugger_llm = DebuggerLLM()
         self.tester_llm = TesterLLM()

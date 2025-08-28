@@ -1,0 +1,133 @@
+{
+    "filename": "code_file_12.py",
+    "Description": "This file contains a class Math that can perform basic arithmetic operations including add, subtract, multiply, divide, and power. It also contains a test function that demonstrates these operations, and two variables random_number and random_code.",
+    "Variables": {
+        "random_number": {
+            "Description": "A random number.",
+            "Type": "int",
+            "Value": "5",
+            "Scope": "Global"
+        },
+        "random_code": {
+            "Description": "A random string identifier.",
+            "Type": "str",
+            "Value": "'random_code'",
+            "Scope": "Global"
+        }
+    },
+    "Functions": {
+        "test": {
+            "Description": "Function that demonstrates usage of Math class methods.",
+            "Parameters": {},
+            "Return values": {},
+            "Scope": "Global"
+        }
+    },
+    "Classes": {
+        "Math": {
+            "Description": "Class to perform basic arithmetic operations.",
+            "Methods": {
+                "add": {
+                    "Description": "Method to add two numbers.",
+                    "Parameters": {
+                        "a": {
+                            "Type": "int",
+                            "Description": "First number."
+                        },
+                        "b": {
+                            "Type": "int",
+                            "Description": "Second number."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "int",
+                            "Description": "Sum of the two numbers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "subtract": {
+                    "Description": "Method to subtract two numbers.",
+                    "Parameters": {
+                        "a": {
+                            "Type": "int",
+                            "Description": "First number."
+                        },
+                        "b": {
+                            "Type": "int",
+                            "Description": "Second number."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "int",
+                            "Description": "Difference of the two numbers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "multiply": {
+                    "Description": "Method to multiply two numbers.",
+                    "Parameters": {
+                        "a": {
+                            "Type": "int",
+                            "Description": "First number."
+                        },
+                        "b": {
+                            "Type": "int",
+                            "Description": "Second number."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "int",
+                            "Description": "Product of the two numbers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "divide": {
+                    "Description": "Method to divide two numbers.",
+                    "Parameters": {
+                        "a": {
+                            "Type": "int",
+                            "Description": "Numerator."
+                        },
+                        "b": {
+                            "Type": "int",
+                            "Description": "Denominator."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "float",
+                            "Description": "Quotient of the two numbers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "power": {
+                    "Description": "Method to raise a number to the power of another.",
+                    "Parameters": {
+                        "a": {
+                            "Type": "int",
+                            "Description": "Base number."
+                        },
+                        "b": {
+                            "Type": "int",
+                            "Description": "Exponent."
+                        }
+                    },
+                    "Return values": {
+                        "result": {
+                            "Type": "int",
+                            "Description": "Result of raising a to the power of b."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

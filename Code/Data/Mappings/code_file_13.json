@@ -1,0 +1,377 @@
+{
+    "filename": "code_file_13.py",
+    "Description": "This file contains a class FlightTracker that manages flight information and provides various methods to retrieve details and statistics about the flights.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "FlightTracker": {
+            "Description": "Class to track and manage flight data.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Initializes flight data from the given dictionary.",
+                    "Parameters": {
+                        "flights": {
+                            "Type": "dict",
+                            "Description": "Dictionary containing flight information."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "get_flight_numbers": {
+                    "Description": "Returns the flight numbers.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight numbers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_origins": {
+                    "Description": "Returns the origins of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight origins."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_destinations": {
+                    "Description": "Returns the destinations of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight destinations."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_durations": {
+                    "Description": "Returns the durations of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight durations."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_prices": {
+                    "Description": "Returns the prices of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight prices."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_dates": {
+                    "Description": "Returns the dates of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight dates."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_times": {
+                    "Description": "Returns the times of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight times."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_airlines": {
+                    "Description": "Returns the airlines of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight airlines."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_planes": {
+                    "Description": "Returns the plane models of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight plane models."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_seats": {
+                    "Description": "Returns the number of seats available for flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of number of seats for each flight."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_classes": {
+                    "Description": "Returns the classes of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight classes."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_passengers": {
+                    "Description": "Returns the number of passengers for each flight.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of number of passengers for each flight."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_status": {
+                    "Description": "Returns the status of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight statuses."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flight_captain": {
+                    "Description": "Returns the captains of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "List of flight captains."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_total_flights": {
+                    "Description": "Returns the total number of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "int": {
+                            "Type": "int",
+                            "Description": "Total number of flights."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_average_price": {
+                    "Description": "Returns the average price of flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "float": {
+                            "Type": "float",
+                            "Description": "Average price of flights."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_longest_flight_duration": {
+                    "Description": "Returns the longest flight duration.",
+                    "Parameters": {},
+                    "Return values": {
+                        "int": {
+                            "Type": "int",
+                            "Description": "Longest flight duration."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_shortest_flight_duration": {
+                    "Description": "Returns the shortest flight duration.",
+                    "Parameters": {},
+                    "Return values": {
+                        "int": {
+                            "Type": "int",
+                            "Description": "Shortest flight duration."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_total_passengers": {
+                    "Description": "Returns the total number of passengers across all flights.",
+                    "Parameters": {},
+                    "Return values": {
+                        "int": {
+                            "Type": "int",
+                            "Description": "Total number of passengers."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_airline": {
+                    "Description": "Returns the indices of flights operated by a specific airline.",
+                    "Parameters": {
+                        "airline": {
+                            "Type": "str",
+                            "Description": "Name of the airline."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights operated by the specified airline."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_origin": {
+                    "Description": "Returns the indices of flights originating from a specific location.",
+                    "Parameters": {
+                        "origin": {
+                            "Type": "str",
+                            "Description": "Origin location."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights originating from the specified location."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_destination": {
+                    "Description": "Returns the indices of flights heading towards a specific destination.",
+                    "Parameters": {
+                        "destination": {
+                            "Type": "str",
+                            "Description": "Destination location."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights headed to the specified destination."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_date": {
+                    "Description": "Returns the indices of flights scheduled on a specific date.",
+                    "Parameters": {
+                        "date": {
+                            "Type": "str",
+                            "Description": "Scheduled date of the flight."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights scheduled on the specified date."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_status": {
+                    "Description": "Returns the indices of flights with a specific status.",
+                    "Parameters": {
+                        "status": {
+                            "Type": "str",
+                            "Description": "Status of the flight."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights with the specified status."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_class": {
+                    "Description": "Returns the indices of flights with a specific class.",
+                    "Parameters": {
+                        "flight_class": {
+                            "Type": "str",
+                            "Description": "Class of the flight."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights with the specified class."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_captain": {
+                    "Description": "Returns the indices of flights operated by a specific captain.",
+                    "Parameters": {
+                        "captain": {
+                            "Type": "str",
+                            "Description": "Name of the flight captain."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights operated by the specified captain."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_plane": {
+                    "Description": "Returns the indices of flights with a specific plane model.",
+                    "Parameters": {
+                        "plane": {
+                            "Type": "str",
+                            "Description": "Model of the plane."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights operated by the specified plane model."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_flights_by_time": {
+                    "Description": "Returns the indices of flights scheduled at a specific time.",
+                    "Parameters": {
+                        "time": {
+                            "Type": "str",
+                            "Description": "Scheduled time of the flight."
+                        }
+                    },
+                    "Return values": {
+                        "list": {
+                            "Type": "list",
+                            "Description": "Indices of flights scheduled at the specified time."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

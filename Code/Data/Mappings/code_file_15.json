@@ -1,0 +1,73 @@
+{
+    "filename": "code_file_15.py",
+    "Description": "This file contains a class CNNModel for building a convolutional neural network using TensorFlow Keras API.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "CNNModel": {
+            "Description": "Class to define and train a Convolutional Neural Network model.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor method that initializes the CNN model's architecture.",
+                    "Parameters": {
+                        "input_shape": {
+                            "Type": "tuple",
+                            "Description": "The shape of input images."
+                        },
+                        "num_classes": {
+                            "Type": "int",
+                            "Description": "Number of output classes."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "compile_model": {
+                    "Description": "Compiles the CNN model with Adam optimizer and sparse categorical crossentropy loss.",
+                    "Parameters": {},
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "train_model": {
+                    "Description": "Trains the CNN model on the provided training data.",
+                    "Parameters": {
+                        "train_images": {
+                            "Type": "numpy.ndarray",
+                            "Description": "The images on which the model will be trained."
+                        },
+                        "train_labels": {
+                            "Type": "numpy.ndarray",
+                            "Description": "The labels corresponding to training images."
+                        },
+                        "epochs": {
+                            "Type": "int",
+                            "Description": "The number of epochs for training."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "evaluate_model": {
+                    "Description": "Evaluates the trained CNN model on the test data and returns its performance.",
+                    "Parameters": {
+                        "test_images": {
+                            "Type": "numpy.ndarray",
+                            "Description": "The images used to test the model's performance."
+                        },
+                        "test_labels": {
+                            "Type": "numpy.ndarray",
+                            "Description": "The labels corresponding to test images."
+                        }
+                    },
+                    "Return values": {
+                        "evaluation_results": {
+                            "Type": "list",
+                            "Description": "A list containing loss and accuracy of the model on test data."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

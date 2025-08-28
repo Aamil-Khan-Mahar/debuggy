@@ -1,0 +1,71 @@
+{
+    "filename": "code_file_7.py",
+    "Description": "This file contains a class BankAccount which represents a simple bank account with operations to deposit, withdraw, and check the balance of the account.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "BankAccount": {
+            "Description": "Class to represent a bank account with basic operations.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor for initializing a BankAccount object with an owner and an optional initial balance.",
+                    "Parameters": {
+                        "owner": {
+                            "Type": "str",
+                            "Description": "The owner of the bank account."
+                        },
+                        "balance": {
+                            "Type": "int",
+                            "Description": "The initial balance of the bank account, default is 0."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "deposit": {
+                    "Description": "Method to deposit money into the bank account if the amount is positive.",
+                    "Parameters": {
+                        "amount": {
+                            "Type": "int",
+                            "Description": "The amount of money to be deposited."
+                        }
+                    },
+                    "Return values": {
+                        "message": {
+                            "Type": "str",
+                            "Description": "Confirmation message with the new balance or error message if the deposit amount is not positive."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "withdraw": {
+                    "Description": "Method to withdraw money from the bank account if sufficient funds are available.",
+                    "Parameters": {
+                        "amount": {
+                            "Type": "int",
+                            "Description": "The amount of money to be withdrawn."
+                        }
+                    },
+                    "Return values": {
+                        "message": {
+                            "Type": "str",
+                            "Description": "Confirmation message with the remaining balance or error message if funds are insufficient or amount is not positive."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "check_balance": {
+                    "Description": "Method to check and return the current balance and owner of the bank account.",
+                    "Parameters": {},
+                    "Return values": {
+                        "account_info": {
+                            "Type": "str",
+                            "Description": "String containing the account owner's name and current balance."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}
