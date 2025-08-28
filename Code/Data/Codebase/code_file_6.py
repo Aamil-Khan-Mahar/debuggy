@@ -1,6 +1,7 @@
 # filename: code_file_6.py
 import random
 
+
 class DiceGame:
     def __init__(self, players):
         self.players = players
@@ -17,5 +18,7 @@ class DiceGame:
 
     def get_winner(self):
         max_score = max(self.scores.values())
-        winners = [player for player, score in self.scores.items() if score == max_score]
+        winners = [
+            player for player, score in self.scores.items() if score == max_score
+        ]
         return winners, max_score

@@ -13,11 +13,13 @@ LEVEL_COLORS = {
     "CRITICAL": Fore.MAGENTA,
 }
 
+
 class ColorFormatter(logging.Formatter):
     """
     Custom log formatter with color-coded log levels and additional context
     like filename and line number.
     """
+
     def format(self, record) -> str:
         # Get the filename and line number where the log is called
         frame = inspect.currentframe()
@@ -31,11 +33,10 @@ class ColorFormatter(logging.Formatter):
         record.levelname = f"{color}{record.levelname}{reset}"
 
         # Fixed-width formatting with filename
-        log_format = (
-            f"%(levelname)-10s | %(asctime)-20s | %(message)s"
-        )
+        log_format = "%(levelname)-10s | %(asctime)-20s | %(message)s"
         formatter = logging.Formatter(log_format)
         return formatter.format(record)
+
 
 def get_logger(name: str, log_dir: str = "logs") -> logging.Logger:
     """
@@ -54,13 +55,15 @@ def get_logger(name: str, log_dir: str = "logs") -> logging.Logger:
         os.makedirs(log_dir, exist_ok=True)
 
         # Create a unique log file name based on the current datetime
-        log_file = os.path.join(log_dir, f"log_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
+        log_file = os.path.join(
+            log_dir, f"log_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
+        )
 
         # File handler (log to a file)
         file_handler = logging.FileHandler(log_file)
-        file_handler.setFormatter(logging.Formatter(
-            "%(levelname)-10s | %(asctime)-20s | %(message)s"
-        ))
+        file_handler.setFormatter(
+            logging.Formatter("%(levelname)-10s | %(asctime)-20s | %(message)s")
+        )
 
         # Stream handler (console output)
         console_handler = logging.StreamHandler()
@@ -70,5 +73,5 @@ def get_logger(name: str, log_dir: str = "logs") -> logging.Logger:
         logger.setLevel(logging.DEBUG)
         logger.addHandler(file_handler)
         logger.addHandler(console_handler)
-    
+
     return logger

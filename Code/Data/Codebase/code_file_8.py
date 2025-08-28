@@ -17,4 +17,6 @@ class ToDoList:
     def show_tasks(self):
         if not self.tasks:
             return "No tasks in the list."
-        return "\n".join([f"[{'X' if t['completed'] else ' '}] {t['task']}" for t in self.tasks])
+        return "\n".join(
+            [f"[{'X' if t['completed'] else ' '}] {t['task']}" for t in self.tasks]
+        )

@@ -8,11 +8,14 @@ from Code.Env import get_logger
 logger = get_logger(__name__)
 
 # Mapping Manager class
+
+
 class CodeMappingManager:
     """
     This class manages the code mapping process.
     It handles the mapping of codefiles into JSON objects.
     """
+
     def __init__(self, codebase_path: str, mappings_path: str):
         """
         Initializes the CodeMappingManager class.
@@ -25,12 +28,18 @@ class CodeMappingManager:
         self.codebase_path = codebase_path
         self.mappings_path = mappings_path
         self.mapping_llm = MappingLLM()
-        self.codefile_names = set() # Current file names in the codebase
+        self.codefile_names = set()  # Current file names in the codebase
         self.current_code_mappings = {}
-        self.unmapped_files = set() # Files that are not mapped yet
-        self.mapped_files = set() # Files that are already mapped
-        self.codefile_names = set([f.split('.')[0] for f in os.listdir(self.codebase_path) if f.endswith('.py') and f != '__init__.py'])
-        
+        self.unmapped_files = set()  # Files that are not mapped yet
+        self.mapped_files = set()  # Files that are already mapped
+        self.codefile_names = set(
+            [
+                f.split(".")[0]
+                for f in os.listdir(self.codebase_path)
+                if f.endswith(".py") and f != "__init__.py"
+            ]
+        )
+
     def load_mappings(self):
         """
         Load the existing mappings from the mappings directory.
@@ -38,11 +47,17 @@ class CodeMappingManager:
         try:
             for filename in os.listdir(self.mappings_path):
                 if filename.endswith(".json"):
-                    with open(os.path.join(self.mappings_path, filename), 'r') as json_file:
-                        self.current_code_mappings[filename.split('.')[0]] = json.load(json_file)
+                    with open(
+                        os.path.join(self.mappings_path, filename), "r"
+                    ) as json_file:
+                        self.current_code_mappings[filename.split(".")[0]] = json.load(
+                            json_file
+                        )
             self.mapped_files = set(self.current_code_mappings.keys())
             self.unmapped_files = self.codefile_names - self.mapped_files
-            logger.info(f"Mappings loaded successfully. {len(self.mapped_files)} files mapped, {len(self.unmapped_files)} files unmapped.")
+            logger.info(
+                f"Mappings loaded successfully. {len(self.mapped_files)} files mapped, {len(self.unmapped_files)} files unmapped."
+            )
         except Exception as e:
             logger.error(f"Error loading mappings: {e}")
 
@@ -52,18 +67,20 @@ class CodeMappingManager:
         """
         try:
             for filename in self.unmapped_files.copy():
-                codefile = os.path.join(self.codebase_path, filename + '.py')
-                new_filepath = os.path.join(self.mappings_path, filename + '.json')
-                with open(codefile, 'r') as f:
+                codefile = os.path.join(self.codebase_path, filename + ".py")
+                new_filepath = os.path.join(self.mappings_path, filename + ".json")
+                with open(codefile, "r") as f:
                     code = f.read()
                 mapping = self.mapping_llm.map(code)
                 self.current_code_mappings[filename] = mapping
-                with open(new_filepath, 'w') as json_file:
+                with open(new_filepath, "w") as json_file:
                     json.dump(mapping, json_file, indent=4)
                 self.mapped_files.add(filename)
                 self.unmapped_files.remove(filename)
 
-                logger.info(f"Created new mapping for {filename} in {self.mappings_path}.")
+                logger.info(
+                    f"Created new mapping for {filename} in {self.mappings_path}."
+                )
         except Exception as e:
             logger.error(f"Error creating unmapped mappings: {e}")
 
@@ -73,17 +90,19 @@ class CodeMappingManager:
         """
         try:
             for filename, mapping in self.current_code_mappings.items():
-                filepath = os.path.join(self.mappings_path, filename + '.json')
-                with open(filepath, 'w') as json_file:
+                filepath = os.path.join(self.mappings_path, filename + ".json")
+                with open(filepath, "w") as json_file:
                     json.dump(mapping, json_file, indent=4)
-            logger.info(f"Mappings saved successfully. {len(self.current_code_mappings)} files mapped.")
+            logger.info(
+                f"Mappings saved successfully. {len(self.current_code_mappings)} files mapped."
+            )
         except Exception as e:
             logger.error(f"Error saving mappings: {e}")
-            
+
     def replace_mapping(self, new_mapping: dict, filename: str):
         """
         Replace the mapping of a specific file with a new mapping.
-        
+
         :param new_mapping: The new mapping to be replaced.
         :type new_mapping: dict
         :param filename: The name of the file to be replaced.
@@ -92,8 +111,8 @@ class CodeMappingManager:
         try:
             if filename in self.current_code_mappings:
                 self.current_code_mappings[filename] = new_mapping
-                filepath = os.path.join(self.mappings_path, filename + '.json')
-                with open(filepath, 'w') as json_file:
+                filepath = os.path.join(self.mappings_path, filename + ".json")
+                with open(filepath, "w") as json_file:
                     json.dump(new_mapping, json_file, indent=4)
                 logger.info(f"Mapping replaced for {filename}.")
             else:

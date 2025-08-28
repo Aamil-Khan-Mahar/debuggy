@@ -1,10 +1,11 @@
 # filename: code_file_1.py
 import math
 
+
 def calculate_circle_area(radius):
     if radius <= 0:
         return "Radius cannot be zero or negative."
-    return math.pi * radius ** 2
+    return math.pi * radius**2
 
 
 def calculate_rectangle_area(length, width):

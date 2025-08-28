@@ -9,23 +9,23 @@ class MappingLLM_prompts:
     **Current Prompts:**
     1. `ONE_SHOT_PROMPT`: One Shot Example Prompt, output in `JSON format`.
     """
-    
+
     # Class Attributes
-    
+
     instructions: str = None
     """Instructions or restrictions for the LLM Model."""
-    
+
     output_format: str = None
     """Output format of the LLM Model."""
-    
+
     examples: list[str] = None
     """Examples for the LLM Model."""
-    
+
     prompt: str = None
     """Prompt for the LLM Model."""
-    
+
     # Class Methods
-    
+
     def __init__(self) -> None:
         self.instructions = """
         Instructions:
@@ -37,7 +37,7 @@ class MappingLLM_prompts:
         - Do not include (```python ... ```) or (```json ... ```) in the response.
         - Make sure to provide a JSON Object that can be loaded using `json.loads()`.
         """
-        
+
         self.output_format = """
         Output Format:
         JSON Object (DO NOT ADD ```json ... ```):
@@ -54,9 +54,9 @@ class MappingLLM_prompts:
         Level 5 Fields For Return Values of Methods: Name (Internal JSON Object)
         Level 6 Fields For Name of Return Values of Methods: Type, Description
         """
-        
+
         self.examples = []
-        
+
         self.examples.append(
             """
             Example:
@@ -128,16 +128,17 @@ class MappingLLM_prompts:
                     }
                 }
             }
-            """)
-    
+            """
+        )
+
     def one_shot_prompt(self, Code) -> str:
         """
         One Shot Example Prompt, output in `JSON format`.
-        
+
         Parameters:
             -----------
             `Code` (str): Code to be described.
-            
+
         Returns:
             -----------
             `prompt` (str): One Shot Example Prompt for the MappingLLM Model.

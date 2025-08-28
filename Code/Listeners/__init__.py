@@ -9,7 +9,7 @@ This module contains two Listener classes that listen for new bug reports.
     - Adds bug reports to the `reports` list.
     - Sends new bug reports to the receiver (`LLM_Thread`).
     - Sends to socket `127.0.0.1:4091`.
-    
+
 Example Usage::
 ```python
 from DeBuggy.Code.Listeners import EmailListener
@@ -23,7 +23,7 @@ email_listener.connect()
     - Listens for new messages every 15 seconds.
     - Adds bug reports to the `reports` list.
     - Sends new bug reports to the receiver (`LLM_Thread`).
-    
+
 Example Usage::
 ```python
 from DeBuggy.Code.Listeners import SlackListener

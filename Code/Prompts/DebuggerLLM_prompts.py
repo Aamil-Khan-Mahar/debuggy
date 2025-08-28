@@ -1,4 +1,4 @@
-class DebuggerLLM_prompts():
+class DebuggerLLM_prompts:
     """
     This class contains the prompts for the DebuggerLLM Model.
     - Scalable amd Modular.
@@ -9,23 +9,23 @@ class DebuggerLLM_prompts():
     **Current Prompts:**
     1. ONE_SHOT_PROMPT: One Shot Example Prompt, output in `JSON format`.
     """
-    
+
     # Class Attributes
-    
+
     instructions: str = None
     """Instructions or restrictions for the LLM Model."""
-    
+
     output_format: str = None
     """Output format of the LLM Model."""
-    
+
     examples: list[str] = None
     """Examples for the LLM Model."""
-    
+
     prompt: str = None
     """Prompt for the LLM Model."""
-    
+
     # Class Methods
-    
+
     def __init__(self):
         self.instructions = """
         Instructions:
@@ -39,15 +39,15 @@ class DebuggerLLM_prompts():
         - Do not include (```python ... ```) or (```json ... ```) in the response.
         - Make sure to provide a JSON Object that can be loaded using `json.loads()`.
         """
-        
+
         self.output_format = """
         Output Format:
         JSON Object (DO NOT ADD ```json ... ```):
         Level 1 Fields: Corrected_code_file
         """
-        
+
         self.examples = []
-        
+
         self.examples.append(
             """
             Example:
@@ -80,16 +80,16 @@ class DebuggerLLM_prompts():
                     }
             """
         )
-        
+
     def one_shot_prompt(self, Bug_report: str, Code_file: str) -> str:
         """
         One Shot Example Prompt for the DebuggerLLM Model.
-        
+
         Parameters:
             -----------
             `Bug_report` (str): Bug Report to debug.
             `Code_file` (str): Code File to debug.
-            
+
         Returns:
             -----------
             `Prompt` str: One Shot Example Prompt for the DebuggerLLM Model.

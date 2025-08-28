@@ -12,12 +12,16 @@ from Code.Env import get_logger
 # Logger
 logger = get_logger(__name__)
 
+
 class App:
     def __init__(self):
         self.email_server = EmailServer()
         self.slack_server = SlackServer()
         self.bug_reports_server = BugReportsThread(4091, 4090)
-        self.code_mapping_manager = CodeMappingManager(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Codebase'), os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Mappings'))
+        self.code_mapping_manager = CodeMappingManager(
+            os.path.join(pathlib.Path(__file__).parent.parent, "Data", "Codebase"),
+            os.path.join(pathlib.Path(__file__).parent.parent, "Data", "Mappings"),
+        )
         self.llm_thread = LLMThread(self.bug_reports_server, self.code_mapping_manager)
         logger.info("App initialized.")
 
@@ -38,6 +42,7 @@ class App:
         self.bug_reports_server.join()
         self.llm_thread.join()
         logger.info("All services stopped.")
+
 
 start = App()
 start.start()

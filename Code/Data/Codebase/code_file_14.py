@@ -5,6 +5,7 @@ class BPlusTreeNode:
         self.keys = []
         self.children = []
 
+
 class BPlusTree:
     def __init__(self, t):
         self.root = BPlusTreeNode(True)
@@ -30,7 +31,7 @@ class BPlusTree:
                 i -= 1
             node.keys[i + 1] = key
         else:
-            while i >= 0 and key < node.keys[i]: 
+            while i >= 0 and key < node.keys[i]:
                 i -= 1
             i += 1
             if len(node.children[i].keys) == (2 * self.t) - 1:
@@ -42,13 +43,13 @@ class BPlusTree:
     def split_child(self, parent, i):
         t = self.t
         node = parent.children[i]
-        new_node = BPlusTreeNode(node.leaf)  
+        new_node = BPlusTreeNode(node.leaf)
         parent.children.insert(i + 1, new_node)
         parent.keys.insert(i, node.keys[t - 1])
-        new_node.keys = node.keys[t:(2 * t) - 1]
-        node.keys = node.keys[0:t - 1]
+        new_node.keys = node.keys[t : (2 * t) - 1]
+        node.keys = node.keys[0 : t - 1]
         if not node.leaf:
-            new_node.children = node.children[t:(2 * t)]
+            new_node.children = node.children[t : (2 * t)]
             node.children = node.children[0:t]
 
     def search(self, key, node=None):
@@ -64,12 +65,14 @@ class BPlusTree:
         else:
             return self.search(key, node.children[i])
 
+
 class Student:
     def __init__(self, student_id, name, age, gpa):
         self.student_id = student_id
         self.name = name
         self.age = age
         self.gpa = gpa
+
 
 class StudentDatabase:
     def __init__(self, t):

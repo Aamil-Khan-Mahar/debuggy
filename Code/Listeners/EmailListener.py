@@ -4,7 +4,7 @@ import dotenv
 import os
 import pathlib
 from imap_tools import MailBox, AND
-from json import dumps, loads
+from json import dumps
 from ..Env import get_logger
 
 # Initialize custom logger
@@ -49,10 +49,13 @@ class EmailListener:
     # Class Methods
 
     def __init__(
-            self,
-            env_path: str = os.path.join(pathlib.Path(__file__).parent.parent, 'Env', '.env.secrets'),
-            folder: str = 'INBOX',
-            mailbox_host="imap.gmail.com") -> None:
+        self,
+        env_path: str = os.path.join(
+            pathlib.Path(__file__).parent.parent, "Env", ".env.secrets"
+        ),
+        folder: str = "INBOX",
+        mailbox_host="imap.gmail.com",
+    ) -> None:
         """
         Constructor for the EmailListener class.
 
@@ -65,9 +68,11 @@ class EmailListener:
             self.mailbox_host = mailbox_host
             self.folder = folder
             self.email, self.password = dotenv.get_key(
-                env_path, 'EMAIL'), dotenv.get_key(
-                env_path, 'PASSWORD')
-            self.reportID = 1  # Arbitrary starting point for report IDs - can be read from a file
+                env_path, "EMAIL"
+            ), dotenv.get_key(env_path, "PASSWORD")
+            self.reportID = (
+                1  # Arbitrary starting point for report IDs - can be read from a file
+            )
             logger.info("EmailListener: Initialized EmailListener.")
         except Exception as e:
             logger.error(f"EmailListener: Initialization Error - {e}")
@@ -80,18 +85,15 @@ class EmailListener:
         - Starts an infinite loop to check for new emails every 15 seconds
         """
         try:
-            self.mailbox = MailBox(
-                self.mailbox_host).login(
-                self.email,
-                self.password,
-                self.folder)
+            self.mailbox = MailBox(self.mailbox_host).login(
+                self.email, self.password, self.folder
+            )
             logger.info("EmailListener: Connected to mailbox.")
             while True:
                 try:
                     self.check_emails()
                 except Exception as e:
-                    logger.error(
-                        f"EmailListener: Error while checking emails - {e}")
+                    logger.error(f"EmailListener: Error while checking emails - {e}")
                 time.sleep(15)
         except Exception as e:
             logger.error(f"EmailListener: Connection Error - {e}")
@@ -109,22 +111,24 @@ class EmailListener:
                 if msg.uid in self.seen_uids:
                     continue
                 report = {
-                    'from': msg.from_,
-                    'subject': msg.subject,
-                    'text': msg.text,
-                    'reportID': f'Email-{self.reportID}',
-                    'timestamp': time.time(),
-                    'uid': msg.uid
+                    "from": msg.from_,
+                    "subject": msg.subject,
+                    "text": msg.text,
+                    "reportID": f"Email-{self.reportID}",
+                    "timestamp": time.time(),
+                    "uid": msg.uid,
                 }
                 self.reports.append(report)
                 self.new_reports.append(report)
                 self.seen_uids.add(msg.uid)
                 self.reportID += 1
                 logger.info(
-                    f"EmailListener: New Bug Report - {report['reportID']} => {report['from']} - {report['subject']}")
+                    f"EmailListener: New Bug Report - {report['reportID']} => {report['from']} - {report['subject']}"
+                )
             if len(self.new_reports) > 0:
                 logger.info(
-                    f"EmailListener: Sending {len(self.new_reports)} new reports to main thread.")
+                    f"EmailListener: Sending {len(self.new_reports)} new reports to main thread."
+                )
                 self.send_new_reports_to_receiver()
         except Exception as e:
             logger.error(f"EmailListener: Error while fetching emails - {e}")
@@ -138,11 +142,12 @@ class EmailListener:
         - Port used for communication: `4091`
         """
         try:
-            new_reports_json = {'reports': self.new_reports}
+            new_reports_json = {"reports": self.new_reports}
             new_reports_json_str = dumps(new_reports_json)
             self.new_reports = []
             self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            self.sock.connect(('127.0.0.1', 4091)) # Dedicated port for receiving reports from EmailListener
+            # Dedicated port for receiving reports from EmailListener
+            self.sock.connect(("127.0.0.1", 4091))
             self.sock.sendall(new_reports_json_str.encode())
             self.sock.close()
             logger.info("EmailListener: New reports sent to main thread.")
