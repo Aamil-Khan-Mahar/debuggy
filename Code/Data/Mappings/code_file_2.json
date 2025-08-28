@@ -1,0 +1,222 @@
+{
+    "filename": "code_file_2.py",
+    "Description": "This file contains a class Backend designed to interact with a database, with operations to manage users and their authentication.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "Backend": {
+            "Description": "Class to manage user data and authentication through various methods.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Initializes the Backend class with a database.",
+                    "Parameters": {
+                        "database": {
+                            "Type": "dict",
+                            "Description": "The database to be used for user management."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "get_user": {
+                    "Description": "Retrieves a user from the database by their user_id.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The unique identifier for the user."
+                        }
+                    },
+                    "Return values": {
+                        "user": {
+                            "Type": "dict or None",
+                            "Description": "The user data if the user exists in the database, None otherwise."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "create_user": {
+                    "Description": "Creates a new user in the database if user_id is not already taken.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The unique identifier for the new user."
+                        },
+                        "user_data": {
+                            "Type": "dict",
+                            "Description": "The data for the user to be created."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "update_user": {
+                    "Description": "Updates an existing user's data in the database.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The unique identifier for the user."
+                        },
+                        "user_data": {
+                            "Type": "dict",
+                            "Description": "The new data for the user."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "delete_user": {
+                    "Description": "Deletes a user from the database.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The unique identifier for the user to be deleted."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "list_users": {
+                    "Description": "Lists all user IDs in the database.",
+                    "Parameters": {},
+                    "Return values": {
+                        "user_ids": {
+                            "Type": "list",
+                            "Description": "A list of all user IDs in the database."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "authenticate_user": {
+                    "Description": "Authenticates a user given their user_id and password.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        },
+                        "password": {
+                            "Type": "str",
+                            "Description": "The user's password to be verified."
+                        }
+                    },
+                    "Return values": {
+                        "authenticated": {
+                            "Type": "bool",
+                            "Description": "True if authentication succeeds, False otherwise."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "change_password": {
+                    "Description": "Changes the password of a user after verifying the old password.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        },
+                        "old_password": {
+                            "Type": "str",
+                            "Description": "The user's current password."
+                        },
+                        "new_password": {
+                            "Type": "str",
+                            "Description": "The user's new password to be set."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "search_users": {
+                    "Description": "Searches for users in the database by query in user_id or user data.",
+                    "Parameters": {
+                        "query": {
+                            "Type": "str",
+                            "Description": "The query string to search within the user_id or user data."
+                        }
+                    },
+                    "Return values": {
+                        "matched_users": {
+                            "Type": "dict",
+                            "Description": "A dictionary of users whose user_id or data matches the query."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_user_profile": {
+                    "Description": "Fetches the profile of a specific user from the database.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        }
+                    },
+                    "Return values": {
+                        "profile_info": {
+                            "Type": "dict",
+                            "Description": "Dictionary with user_id and profile details if the user exists."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "update_user_profile": {
+                    "Description": "Updates the profile data of a given user.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        },
+                        "profile_data": {
+                            "Type": "dict",
+                            "Description": "New profile data to update the user with."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "deactivate_user": {
+                    "Description": "Sets a user as inactive in the database.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "activate_user": {
+                    "Description": "Activates a previously deactivated user.",
+                    "Parameters": {
+                        "user_id": {
+                            "Type": "str",
+                            "Description": "The user's unique identifier."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "get_active_users": {
+                    "Description": "Retrieves a list of all active users in the database.",
+                    "Parameters": {},
+                    "Return values": {
+                        "active_users": {
+                            "Type": "dict",
+                            "Description": "A dictionary of user data for all active users."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "get_inactive_users": {
+                    "Description": "Retrieves a list of all inactive users in the database.",
+                    "Parameters": {},
+                    "Return values": {
+                        "inactive_users": {
+                            "Type": "dict",
+                            "Description": "A dictionary of user data for all inactive users."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

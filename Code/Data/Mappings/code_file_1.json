@@ -1,0 +1,64 @@
+{
+    "filename": "code_file_1.py",
+    "Description": "This file contains functions to calculate the area of different geometric shapes: circle, rectangle, and triangle.",
+    "Variables": {},
+    "Functions": {
+        "calculate_circle_area": {
+            "Description": "Function to calculate the area of a circle given its radius.",
+            "Parameters": {
+                "radius": {
+                    "Type": "float",
+                    "Description": "Radius of the circle."
+                }
+            },
+            "Return values": {
+                "Area": {
+                    "Type": "float or str",
+                    "Description": "Area of the circle or error message if input is invalid."
+                }
+            },
+            "Scope": "Public"
+        },
+        "calculate_rectangle_area": {
+            "Description": "Function to calculate the area of a rectangle given its length and width.",
+            "Parameters": {
+                "length": {
+                    "Type": "float",
+                    "Description": "Length of the rectangle."
+                },
+                "width": {
+                    "Type": "float",
+                    "Description": "Width of the rectangle."
+                }
+            },
+            "Return values": {
+                "Area": {
+                    "Type": "float or str",
+                    "Description": "Area of the rectangle or error message if input is invalid."
+                }
+            },
+            "Scope": "Public"
+        },
+        "calculate_triangle_area": {
+            "Description": "Function to calculate the area of a triangle given its base and height.",
+            "Parameters": {
+                "base": {
+                    "Type": "float",
+                    "Description": "Base of the triangle."
+                },
+                "height": {
+                    "Type": "float",
+                    "Description": "Height of the triangle."
+                }
+            },
+            "Return values": {
+                "Area": {
+                    "Type": "float or str",
+                    "Description": "Area of the triangle or error message if input is invalid."
+                }
+            },
+            "Scope": "Public"
+        }
+    },
+    "Classes": {}
+}

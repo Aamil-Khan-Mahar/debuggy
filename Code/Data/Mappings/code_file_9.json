@@ -1,0 +1,40 @@
+{
+    "filename": "code_file_5.py",
+    "Description": "This file contains two functions: fibonacci and factorial, which compute the Fibonacci number and factorial for a given non-negative integer respectively.",
+    "Variables": {},
+    "Functions": {
+        "fibonacci": {
+            "Description": "Computes the Fibonacci number for a given non-negative integer n.",
+            "Parameters": {
+                "n": {
+                    "Type": "int",
+                    "Description": "The position in the Fibonacci sequence."
+                }
+            },
+            "Return values": {
+                "non-negative integer": {
+                    "Type": "int, str",
+                    "Description": "Fibonacci number at position n or error message if input is invalid."
+                }
+            },
+            "Scope": "Public"
+        },
+        "factorial": {
+            "Description": "Calculates the factorial of a given non-negative integer n.",
+            "Parameters": {
+                "n": {
+                    "Type": "int",
+                    "Description": "The number for which to compute the factorial."
+                }
+            },
+            "Return values": {
+                "non-negative integer": {
+                    "Type": "int, str",
+                    "Description": "Factorial of n or error message if input is invalid."
+                }
+            },
+            "Scope": "Public"
+        }
+    },
+    "Classes": {}
+}

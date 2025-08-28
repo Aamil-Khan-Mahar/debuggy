@@ -1,0 +1,62 @@
+{
+    "filename": "code_file_8.py",
+    "Description": "This file defines a ToDoList class that manages a list of tasks, including adding tasks, marking them as completed, and displaying the tasks.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "ToDoList": {
+            "Description": "Class to manage a list of tasks with functionality to add, complete, and display tasks.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Initializer method that creates an instance of ToDoList and initializes an empty tasks list.",
+                    "Parameters": {},
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "add_task": {
+                    "Description": "Method to add a new task to the task list.",
+                    "Parameters": {
+                        "task": {
+                            "Type": "str",
+                            "Description": "Description of the task to be added."
+                        }
+                    },
+                    "Return values": {
+                        "message": {
+                            "Type": "str",
+                            "Description": "Confirmation message indicating the task was added."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "complete_task": {
+                    "Description": "Method to mark a specific task as completed if it exists and is not already completed.",
+                    "Parameters": {
+                        "task": {
+                            "Type": "str",
+                            "Description": "Description of the task to be marked as completed."
+                        }
+                    },
+                    "Return values": {
+                        "message": {
+                            "Type": "str",
+                            "Description": "Message indicating the task was marked as completed or not found."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "show_tasks": {
+                    "Description": "Method to display all tasks in the list with their completion status.",
+                    "Parameters": {},
+                    "Return values": {
+                        "task_list": {
+                            "Type": "str",
+                            "Description": "Formatted string of tasks showing whether each is completed."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

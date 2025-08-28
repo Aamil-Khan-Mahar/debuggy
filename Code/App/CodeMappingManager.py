@@ -13,7 +13,7 @@ class CodeMappingManager:
     This class manages the code mapping process.
     It handles the mapping of codefiles into JSON objects.
     """
-    def __init__(self, codebase_path: str, mappings_path: str, new_mappings_path: str):
+    def __init__(self, codebase_path: str, mappings_path: str):
         """
         Initializes the CodeMappingManager class.
 
@@ -21,17 +21,12 @@ class CodeMappingManager:
         :type codebase_path: str
         :param mappings_path: The path to the existing mappings directory.
         :type mappings_path: str
-        :param new_mappings_path: The path to the new mappings directory.
-        :type new_mappings_path: str
         """
         self.codebase_path = codebase_path
         self.mappings_path = mappings_path
-        self.new_mappings_path = new_mappings_path
         self.mapping_llm = MappingLLM()
         self.codefile_names = set() # Current file names in the codebase
-        self.new_codefile_names = set() # New file names in the codebase - if any files are added/removed
         self.current_code_mappings = {}
-        self.new_code_mappings = {}
         self.unmapped_files = set() # Files that are not mapped yet
         self.mapped_files = set() # Files that are already mapped
         self.codefile_names = set([f.split('.')[0] for f in os.listdir(self.codebase_path) if f.endswith('.py') and f != '__init__.py'])
@@ -46,31 +41,32 @@ class CodeMappingManager:
                     with open(os.path.join(self.mappings_path, filename), 'r') as json_file:
                         self.current_code_mappings[filename.split('.')[0]] = json.load(json_file)
             self.mapped_files = set(self.current_code_mappings.keys())
-            self.unmapped = self.codefile_names - self.mapped_files
+            self.unmapped_files = self.codefile_names - self.mapped_files
             logger.info(f"Mappings loaded successfully. {len(self.mapped_files)} files mapped, {len(self.unmapped_files)} files unmapped.")
         except Exception as e:
             logger.error(f"Error loading mappings: {e}")
-        
-    def update_mappings(self):
+
+    def create_unmapped_mappings(self):
         """
-        Update the mappings with the new code files.
+        Create mappings for all currently unmapped files and save them to the mappings_path.
         """
         try:
-            for filename in self.unmapped_files:
-                filepath = os.path.join(self.mappings_path, filename + '.json')
+            for filename in self.unmapped_files.copy():
                 codefile = os.path.join(self.codebase_path, filename + '.py')
+                new_filepath = os.path.join(self.mappings_path, filename + '.json')
                 with open(codefile, 'r') as f:
                     code = f.read()
-                if filename not in self.current_code_mappings:
-                    self.current_code_mappings[filename] = self.mapping_llm.map_code(code)
-                with open(filepath, 'w') as json_file:
-                    json.dump(self.current_code_mappings[filename], json_file, indent=4)
+                mapping = self.mapping_llm.map(code)
+                self.current_code_mappings[filename] = mapping
+                with open(new_filepath, 'w') as json_file:
+                    json.dump(mapping, json_file, indent=4)
                 self.mapped_files.add(filename)
                 self.unmapped_files.remove(filename)
-                logger.info(f"Mapping updated for {filename}.")
+
+                logger.info(f"Created new mapping for {filename} in {self.mappings_path}.")
         except Exception as e:
-            logger.error(f"Error updating mappings: {e}")
-        
+            logger.error(f"Error creating unmapped mappings: {e}")
+
     def save_mappings(self):
         """
         Save the current mappings to the mappings directory.

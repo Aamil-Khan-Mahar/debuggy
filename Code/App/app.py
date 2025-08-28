@@ -17,7 +17,7 @@ class App:
         self.email_server = EmailServer()
         self.slack_server = SlackServer()
         self.bug_reports_server = BugReportsThread(4091, 4090)
-        self.code_mapping_manager = CodeMappingManager(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Codebase'), os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Mappings'), os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'New_Mappings'))
+        self.code_mapping_manager = CodeMappingManager(os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Codebase'), os.path.join(pathlib.Path(__file__).parent.parent, 'Data', 'Mappings'))
         self.llm_thread = LLMThread(self.bug_reports_server, self.code_mapping_manager)
         logger.info("App initialized.")
 

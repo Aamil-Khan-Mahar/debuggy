@@ -1,0 +1,56 @@
+{
+    "filename": "code_file_6.py",
+    "Description": "This file contains a class DiceGame which simulates a game where players roll a dice and accumulate scores. It includes methods to roll dice, play a round of the game, and determine the winner.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "DiceGame": {
+            "Description": "Class to simulate a dice game among multiple players.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor method to initialize players and their scores.",
+                    "Parameters": {
+                        "players": {
+                            "Type": "list",
+                            "Description": "List of player names participating in the game."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "roll_dice": {
+                    "Description": "Method to simulate rolling a dice, returning a random number between 1 and 6.",
+                    "Parameters": {},
+                    "Return values": {
+                        "result": {
+                            "Type": "int",
+                            "Description": "Result of the dice roll, a number between 1 and 6."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "play_round": {
+                    "Description": "Method to play a round by rolling the dice for each player and updating their scores.",
+                    "Parameters": {},
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "get_winner": {
+                    "Description": "Method to determine the winner(s) of the game based on the highest score.",
+                    "Parameters": {},
+                    "Return values": {
+                        "winners": {
+                            "Type": "list",
+                            "Description": "List of players with the highest score."
+                        },
+                        "max_score": {
+                            "Type": "int",
+                            "Description": "The highest score achieved in the game."
+                        }
+                    },
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}

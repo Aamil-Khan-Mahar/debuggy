@@ -1,0 +1,122 @@
+{
+    "filename": "code_file_11.py",
+    "Description": "This file contains a NeuralNetwork class for implementing a simple feedforward neural network.",
+    "Variables": {},
+    "Functions": {},
+    "Classes": {
+        "NeuralNetwork": {
+            "Description": "Class to implement a feed-forward neural network with backpropagation.",
+            "Methods": {
+                "__init__": {
+                    "Description": "Constructor to initialize the neural network with random weights and biases.",
+                    "Parameters": {
+                        "input_size": {
+                            "Type": "int",
+                            "Description": "Number of input features."
+                        },
+                        "hidden_size": {
+                            "Type": "int",
+                            "Description": "Number of hidden layer neurons."
+                        },
+                        "output_size": {
+                            "Type": "int",
+                            "Description": "Number of output neurons."
+                        },
+                        "learning_rate": {
+                            "Type": "float",
+                            "Description": "Learning rate for training process. Default is 0.01."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "sigmoid": {
+                    "Description": "Applies the sigmoid activation function.",
+                    "Parameters": {
+                        "x": {
+                            "Type": "np.ndarray",
+                            "Description": "Input values to apply sigmoid."
+                        }
+                    },
+                    "Return values": {
+                        "sigmoid_value": {
+                            "Type": "np.ndarray",
+                            "Description": "Sigmoid applied result."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "sigmoid_derivative": {
+                    "Description": "Computes the derivative of the sigmoid function.",
+                    "Parameters": {
+                        "x": {
+                            "Type": "np.ndarray",
+                            "Description": "Input values to compute derivative."
+                        }
+                    },
+                    "Return values": {
+                        "sigmoid_derivative": {
+                            "Type": "np.ndarray",
+                            "Description": "Computed derivative of the sigmoid function."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "forward": {
+                    "Description": "Performs the forward pass in the neural network.",
+                    "Parameters": {
+                        "X": {
+                            "Type": "np.ndarray",
+                            "Description": "Input data for forward pass."
+                        }
+                    },
+                    "Return values": {
+                        "final_output": {
+                            "Type": "np.ndarray",
+                            "Description": "Output after forward pass."
+                        }
+                    },
+                    "Scope": "Public"
+                },
+                "backward": {
+                    "Description": "Performs the backward pass using the backpropagation algorithm.",
+                    "Parameters": {
+                        "X": {
+                            "Type": "np.ndarray",
+                            "Description": "Input data."
+                        },
+                        "y": {
+                            "Type": "np.ndarray",
+                            "Description": "True labels."
+                        },
+                        "output": {
+                            "Type": "np.ndarray",
+                            "Description": "Output from the forward pass."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                },
+                "train": {
+                    "Description": "Trains the neural network using the provided input data and true labels.",
+                    "Parameters": {
+                        "X": {
+                            "Type": "np.ndarray",
+                            "Description": "Training input data."
+                        },
+                        "y": {
+                            "Type": "np.ndarray",
+                            "Description": "Training labels."
+                        },
+                        "epochs": {
+                            "Type": "int",
+                            "Description": "Number of epochs for training. Default is 10000."
+                        }
+                    },
+                    "Return values": {},
+                    "Scope": "Public"
+                }
+            }
+        }
+    }
+}
