@@ -6,6 +6,7 @@ DeBuggy-Startup
 │   │   ├── BugReportsThread.py
 │   │   ├── CodeMappingManager.py
 │   │   ├── EmailThread.py
+│   │   ├── json_dashboard.py
 │   │   ├── LLMThread.py
 │   │   ├── SlackThread.py
 │   │   └── __init__.py
